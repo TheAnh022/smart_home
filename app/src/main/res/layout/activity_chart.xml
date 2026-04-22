@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sensor Chart"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="12dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <EditText
+            android:id="@+id/etDeviceId"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="deviceId"
+            android:inputType="text"/>
+
+        <Button
+            android:id="@+id/btn24h"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="24h"/>
+
+        <Button
+            android:id="@+id/btn7d"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="7d"/>
+
+        <Button
+            android:id="@+id/btn30d"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="30d"/>
+    </LinearLayout>
+
+    <com.github.mikephil.charting.charts.LineChart
+        android:id="@+id/lineChart"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+</LinearLayout>

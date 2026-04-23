@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base grid -->
+    <dimen name="grid">4dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_xxl">32dp</dimen>
+
+    <!-- Screen margins -->
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_corner">16dp</dimen>
+    <dimen name="button_corner">12dp</dimen>
+    <dimen name="field_corner">8dp</dimen>
+
+    <!-- Component heights -->
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="input_height">56dp</dimen>
+    <dimen name="list_item_min_height">64dp</dimen>
+    <dimen name="bottom_nav_height">80dp</dimen>
+
+    <!-- Decor -->
+    <dimen name="status_dot">10dp</dimen>
+    <dimen name="badge">20dp</dimen>
+    <dimen name="divider_thickness">1dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_display">28sp</dimen>
+    <dimen name="text_headline">22sp</dimen>
+    <dimen name="text_title">18sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_body_small">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_label">13sp</dimen>
+</resources>

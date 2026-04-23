@@ -1,3 +1,60 @@
 <resources>
-    <string name="app_name">Smartphone IOT</string>
+    <string name="app_name">Smart Home</string>
+    <string name="tagline">Control your home, anywhere.</string>
+
+    <!-- Auth -->
+    <string name="login">Log In</string>
+    <string name="register">Register</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="display_name">Display name</string>
+    <string name="password_hint">Password (min. 6 chars)</string>
+    <string name="no_account">Don\'t have an account?</string>
+    <string name="create_account">Create Account</string>
+
+    <!-- Nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_rooms">Rooms</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_more">More</string>
+
+    <!-- Sections -->
+    <string name="section_sensors">Sensors</string>
+    <string name="section_controls">Controls</string>
+    <string name="section_active_relays">Active Relays</string>
+    <string name="section_top_devices">Top Consuming Devices</string>
+
+    <!-- Actions -->
+    <string name="refresh">Refresh</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="logout">Log Out</string>
+    <string name="run">Run</string>
+    <string name="load">Load</string>
+    <string name="mark_all_read">Mark All Read</string>
+
+    <!-- Placeholders -->
+    <string name="no_data">No data available</string>
+    <string name="no_devices">No devices yet</string>
+    <string name="no_rooms">No rooms yet</string>
+    <string name="no_scenes">No scenes yet</string>
+    <string name="no_notifications">No notifications</string>
+
+    <!-- Status -->
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+
+    <!-- More entries -->
+    <string name="more_scenes">Scenes</string>
+    <string name="more_energy">Energy Usage</string>
+    <string name="more_chart">Sensor Chart</string>
+    <string name="more_notifications">Notifications</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_status_dot">Device online status</string>
+    <string name="cd_unread">Unread notification</string>
+    <string name="cd_add">Add</string>
 </resources>

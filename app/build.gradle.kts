@@ -26,8 +26,8 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:3000/\"")
-            buildConfigField("String", "SOCKET_URL", "\"http://10.0.2.2:3000\"")
+            buildConfigField("String", "BASE_URL", "\"http://10.67.68.157:3000/\"")
+            buildConfigField("String", "SOCKET_URL", "\"http://10.67.68.157:3000\"")
         }
         release {
             isMinifyEnabled = false

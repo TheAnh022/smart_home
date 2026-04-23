@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -78,42 +79,41 @@ class DevicesActivity : AppCompatActivity() {
 
     private fun showAddDialog() {
         val view = LayoutInflater.from(this).inflate(R.layout.dialog_add_device, null)
-        val etDeviceId = view.findViewById<EditText>(R.id.etDeviceId)
         val etName = view.findViewById<EditText>(R.id.etName)
         val etLocation = view.findViewById<EditText>(R.id.etLocation)
-        val etRawKey = view.findViewById<EditText>(R.id.etRawKey)
 
         AlertDialog.Builder(this)
             .setTitle("Add Device")
             .setView(view)
             .setPositiveButton("Register + Claim") { _, _ ->
-                val deviceId = etDeviceId.text.toString().trim()
                 val name = etName.text.toString().trim()
                 val location = etLocation.text.toString().trim()
-                val rawKey = etRawKey.text.toString().trim()
-                if (deviceId.isEmpty() || name.isEmpty() || rawKey.isEmpty()) {
-                    Toast.makeText(this, "Required fields missing", Toast.LENGTH_SHORT).show()
+                if (name.isEmpty()) {
+                    Toast.makeText(this, "Name is required", Toast.LENGTH_SHORT).show()
                     return@setPositiveButton
                 }
-                addAndClaim(deviceId, name, location.ifEmpty { null }, rawKey)
+                addAndClaim(name, location.ifEmpty { null })
             }
             .setNegativeButton("Huỷ", null)
             .show()
     }
 
-    private fun addAndClaim(deviceId: String, name: String, location: String?, rawKey: String) {
+    private fun addAndClaim(name: String, location: String?) {
         val token = session.getToken() ?: return
         val userId = session.getUserId() ?: return
         lifecycleScope.launch {
             try {
                 val reg = RetrofitClient.instance.registerDevice(
-                    RegisterDeviceRequest(deviceId, name, location, rawKey)
+                    RegisterDeviceRequest(name, location)
                 )
-                if (!reg.isSuccessful && reg.code() != 409) {
+                if (!reg.isSuccessful) {
                     Toast.makeText(this@DevicesActivity, "Registration error ${reg.code()}", Toast.LENGTH_SHORT).show()
                     return@launch
                 }
-                // Claim ownership
+                val deviceId = reg.body()?.deviceId ?: run {
+                    Toast.makeText(this@DevicesActivity, "No deviceId in response", Toast.LENGTH_SHORT).show()
+                    return@launch
+                }
                 val upd = RetrofitClient.instance.updateDevice(
                     token, deviceId, UpdateDeviceRequest(userId = userId)
                 )
@@ -217,6 +217,7 @@ class DevicesActivity : AppCompatActivity() {
         class VH(v: View) : RecyclerView.ViewHolder(v) {
             val name: TextView = v.findViewById(R.id.tvName)
             val meta: TextView = v.findViewById(R.id.tvMeta)
+            val status: ImageView = v.findViewById(R.id.ivStatus)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -227,8 +228,11 @@ class DevicesActivity : AppCompatActivity() {
         override fun onBindViewHolder(holder: VH, position: Int) {
             val d = items[position]
             holder.name.text = d.name
-            val status = if (d.isOnline) "Online" else "Offline"
-            holder.meta.text = "${d.deviceId} · ${d.location.ifEmpty { "—" }} · $status"
+            val statusText = if (d.isOnline) "Online" else "Offline"
+            holder.meta.text = "${d.deviceId} · ${d.location.ifEmpty { "—" }} · $statusText"
+            holder.status.setImageResource(
+                if (d.isOnline) R.drawable.dot_online else R.drawable.dot_offline
+            )
             holder.itemView.setOnClickListener { onClick(d) }
         }
 

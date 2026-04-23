@@ -3,30 +3,58 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/card_padding">
 
-    <EditText
-        android:id="@+id/etName"
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Name"/>
+        android:hint="Name"
+        style="@style/Widget.App.TextInputLayout"
+        android:layout_marginBottom="@dimen/space_md">
 
-    <EditText
-        android:id="@+id/etLocation"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:imeOptions="actionNext"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Location"/>
+        android:hint="Location"
+        style="@style/Widget.App.TextInputLayout"
+        android:layout_marginBottom="@dimen/space_md">
 
-    <EditText
-        android:id="@+id/etPower"
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:imeOptions="actionNext"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="Power (W)"
-        android:inputType="numberDecimal"/>
+        style="@style/Widget.App.TextInputLayout"
+        android:layout_marginBottom="@dimen/space_md">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPower"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="numberDecimal"
+            android:imeOptions="actionDone"/>
+    </com.google.android.material.textfield.TextInputLayout>
 
     <Spinner
         android:id="@+id/spRoom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"/>
+        android:background="@drawable/bg_card"
+        android:padding="@dimen/space_md"
+        android:layout_marginTop="@dimen/space_sm"/>
 </LinearLayout>

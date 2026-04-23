@@ -1,203 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
 
-    <LinearLayout
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Offline"
-            android:textColor="#F44336"
-            android:textSize="16sp"
-            android:layout_marginBottom="16dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Sensors"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
-
-        <TextView
-            android:id="@+id/tvTemperature"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Temperature:"
-            android:textSize="22sp" />
-
-        <TextView
-            android:id="@+id/tvHumidity"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Humidity: "
-            android:textSize="22sp"
-            android:layout_marginBottom="24dp"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Controls"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:textSize="16sp"
-            android:text="Living Room Light"/>
-
-        <Switch
-            android:id="@+id/switchRelay1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
-    </LinearLayout>
-
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Bedroom Light"
-            android:textSize="16sp"/>
-
-        <Switch
-            android:id="@+id/switchRelay2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-    </LinearLayout>
-
-    <!-- Relay 3 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginBottom="12dp">
-
-        <TextView
-            android:text="Fan"
-            android:layout_weight="1"
-            android:textSize="16sp"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"/>
-
-        <Switch
-            android:id="@+id/switchRelay3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-    </LinearLayout>
-
-    <!-- Relay 4 -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <TextView
-            android:text="Power Socket"
-            android:layout_weight="1"
-            android:textSize="16sp"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"/>
-
-        <Switch
-            android:id="@+id/switchRelay4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-    </LinearLayout>
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
 
     <View
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#DDD"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="16dp"/>
+        android:layout_height="@dimen/divider_thickness"
+        android:background="@color/divider"/>
 
-    <Button
-        android:id="@+id/btnDashboard"
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Dashboard"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnRooms"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Rooms"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnScenes"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Scenes"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnDevices"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Devices"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnEnergy"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Energy Usage"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnChart"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Sensor Chart"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnNotifications"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Notifications"
-        android:layout_marginBottom="8dp"/>
-
-    <Button
-        android:id="@+id/btnLogout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Log Out"
-        android:layout_marginTop="16dp"/>
-
-    </LinearLayout>
-
-
-</ScrollView>
+        android:layout_height="@dimen/bottom_nav_height"
+        android:background="@color/surface"
+        app:menu="@menu/bottom_nav"
+        xmlns:app="http://schemas.android.com/apk/res-auto"/>
+</LinearLayout>

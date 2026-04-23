@@ -14,6 +14,7 @@ import com.example.smartphoneiot.model.NotificationDto
 import com.example.smartphoneiot.model.RefreshRequest
 import com.example.smartphoneiot.model.RefreshResponse
 import com.example.smartphoneiot.model.RegisterDeviceRequest
+import com.example.smartphoneiot.model.RegisterDeviceResponse
 import com.example.smartphoneiot.model.Room
 import com.example.smartphoneiot.model.Scene
 import com.example.smartphoneiot.model.Telemetry
@@ -135,7 +136,7 @@ interface ApiService {
 
     // Device management
     @POST("api/auth/register")
-    suspend fun registerDevice(@Body body: RegisterDeviceRequest): Response<Map<String, String>>
+    suspend fun registerDevice(@Body body: RegisterDeviceRequest): Response<RegisterDeviceResponse>
 
     @PUT("api/devices/{deviceId}")
     suspend fun updateDevice(

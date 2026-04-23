@@ -7,59 +7,67 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/screen_margin">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Energy Usage"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="12dp"/>
+            android:text="@string/more_energy"
+            android:textAppearance="@style/TextAppearance.App.Headline"
+            android:layout_marginBottom="@dimen/space_lg"/>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="12dp">
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/space_lg">
 
-            <EditText
-                android:id="@+id/etMonth"
+            <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:hint="YYYY-MM"
-                android:inputType="text"/>
+                style="@style/Widget.App.TextInputLayout"
+                android:layout_marginEnd="@dimen/space_md">
 
-            <Button
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMonth"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLoad"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Load"/>
+                android:text="@string/load"/>
         </LinearLayout>
 
         <TextView
             android:id="@+id/tvTotal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
+            android:textAppearance="@style/TextAppearance.App.Title"
+            android:layout_marginBottom="@dimen/space_sm"/>
 
         <TextView
             android:id="@+id/tvRecommendation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="14sp"
+            android:textAppearance="@style/TextAppearance.App.BodySmall"
             android:textStyle="italic"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="@dimen/space_xl"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Top Consuming Devices:"
+            android:text="@string/section_top_devices"
+            android:textAppearance="@style/TextAppearance.App.Body"
             android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
+            android:layout_marginBottom="@dimen/space_md"/>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvDevices"

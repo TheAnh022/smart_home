@@ -13,7 +13,8 @@ object SocketManager {
     private var socket: Socket? = null
 
     // Ket noi toi server
-    fun connect(){
+    fun connect() {
+        if (socket?.connected() == true) return
         socket = IO.socket(SERVER_URL)
         socket?.connect()
     }

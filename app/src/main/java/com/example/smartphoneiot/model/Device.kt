@@ -3,7 +3,7 @@ package com.example.smartphoneiot.model
 data class Device (
     val deviceId: String, // "room 1"
     val name: String, // "phong khach"
-    val location: String, // "Tang 1"
+    val location: String = "", // "Tang 1"
     val isOnline: Boolean, // true/false
     val relayState: RelayState,
 )
